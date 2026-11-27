@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A portfolio of game development and industrial automation projects.">
+  <meta name="theme-color" content="#10131a">
+  <title>Project Portfolio | Games &amp; Industrial Automation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #10131a;
+      --surface: #191e28;
+      --ink: #f4f6fb;
+      --muted: #adb7c9;
+      --line: #343d4c;
+      --accent: #b9d5ff;
+      --active: #202e45;
+      --active-line: #55739f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    h1, h2, p { margin: 0; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(77rem, calc(100% - clamp(1.5rem, 6vw, 6rem))); margin-inline: auto; }
+    .skip { position: absolute; top: .5rem; left: .5rem; padding: .65rem 1rem; background: var(--surface); z-index: 1; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+
+    h1 { padding-block: clamp(.85rem, 3.5vh, 2rem); font-size: clamp(1.85rem, 4.6vw, 3.9rem); line-height: 1.04; letter-spacing: -.055em; }
+    .gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .gallery[data-enhanced] { grid-template-columns: clamp(12.75rem, 21vw, 17rem) minmax(0, 1fr); align-items: start; }
+    .picker { display: grid; gap: .35rem; }
+    .picker button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem; min-height: 52px; padding: .4rem .5rem; text-align: left; border: 1px solid transparent; border-radius: .65rem; color: var(--muted); background: transparent; font: 650 .9375rem/1.24 system-ui, sans-serif; cursor: pointer; }
+    .picker button::before { content: ''; width: 3.25rem; height: 2rem; border-radius: .3rem; background: var(--image) center / var(--size, cover) no-repeat, var(--fallback); }
+    .picker button:hover { color: var(--ink); background: var(--surface); }
+    .picker button[aria-selected="true"] { border-color: var(--active-line); color: var(--accent); background: var(--active); }
+    .compact-picker { display: none; }
+    .project { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+    .project + .project { margin-top: 1rem; }
+    .gallery[data-enhanced] .project { margin-top: 0; }
+    .art { --art-height: clamp(8rem, calc(100svh - 20.5rem), 30rem); height: var(--art-height); border-radius: .95rem .95rem 0 0; background: var(--image) center / var(--size, cover) no-repeat, var(--fallback); }
+    .outward { --image: url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/794260/ss_251c8ef1c93a999d05572b16886224d8aab95f27.1920x1080.jpg?t=1787229712'); --fallback: #283b40; }
+    .delivery { --image: url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1011670/ss_7d502abc5ee975458190ce995d8728779839156a.1920x1080.jpg?t=1773072467'); --fallback: #254b6b; }
+    .tattoo { --image: url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3143910/4ee81338ffcb5776778cae93f0907612ca268a15/ss_4ee81338ffcb5776778cae93f0907612ca268a15.1920x1080.jpg?t=1781438446'); --fallback: #462c43; }
+    .mind { --image: url('https://ton.app/media/00ebf5c8-37a0-44d4-b1da-e0a6089e1e57.png'); --size: contain; --fallback: radial-gradient(ellipse at center, #63433d, #221f2a 72%); }
+    .mind-gallery { --gap: clamp(.25rem, 1vw, .75rem); display: flex; justify-content: center; gap: var(--gap); padding-inline: var(--gap); background: var(--fallback); }
+    .mind-gallery img { width: min(calc((100% - 2 * var(--gap)) / 3), calc(var(--art-height) * 1110 / 1920)); height: 100%; min-width: 0; object-fit: contain; }
+    .smartpeek { --image: url('https://smartpeek.lt/img/AppScreenshots/1.jpg'); --size: contain; --fallback: #1c2532; }
+    .details { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: .55rem 1.25rem; padding: clamp(.7rem, 1.7vw, 1.2rem); }
+    h2 { font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: -.035em; line-height: 1.12; }
+    .category { grid-row: 2; display: flex; flex-wrap: wrap; gap: .25rem .65rem; align-items: center; color: var(--muted); font-size: .875rem; font-weight: 600; }
+    .studio { color: var(--accent); }
+    .contribution { grid-column: 1 / -1; color: var(--muted); line-height: 1.45; }
+    .project-link { grid-column: 2; grid-row: 1 / 3; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: .85rem; border: 1px solid var(--active-line); border-radius: .55rem; background: var(--accent); color: var(--paper); font-size: .875rem; font-weight: 700; text-decoration: none; }
+    .project-link:hover { background: var(--ink); }
+    footer { padding-block: .65rem; color: var(--muted); font-size: .8125rem; }
+
+    @media (max-width: 46rem) {
+      .gallery[data-enhanced] { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+      .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .picker button { gap: .4rem; min-height: 44px; padding: .3rem .4rem; border-color: var(--line); font-size: .8125rem; }
+      .picker button::before { width: 1.9rem; height: 1.4rem; }
+      .picker button:last-child { grid-column: 1 / -1; }
+      .art { --art-height: clamp(7rem, 27svh, 15rem); }
+      .details { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+      .contribution { font-size: .9375rem; }
+      .project-link { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .2rem; }
+      footer { padding-block: .45rem; }
+    }
+    @media (max-width: 46rem) and (max-height: 44rem) {
+      .art { --art-height: clamp(6rem, 24svh, 10rem); }
+    }
+    @media (max-width: 22rem) and (max-height: 38rem) {
+      h1 { padding-block: .65rem; }
+      .picker { display: none; }
+      .gallery[data-enhanced] .compact-picker { display: block; width: 100%; min-height: 44px; padding-inline: .55rem; border: 1px solid var(--active-line); border-radius: .55rem; background: var(--active); color: var(--ink); font: inherit; }
+      .art { --art-height: clamp(6rem, 22svh, 9rem); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main class="wrap" id="main">
+    <h1 id="work-title">Projects</h1>
+    <section class="gallery" id="work" aria-labelledby="work-title">
+      <div class="picker" role="tablist" aria-labelledby="work-title" hidden>
+        <button class="smartpeek" type="button" role="tab" id="tab-smartpeek" aria-controls="smartpeek">SmartPeek</button>
+        <button class="delivery" type="button" role="tab" id="tab-delivery" aria-controls="delivery">Totally Reliable Delivery Service</button>
+        <button class="outward" type="button" role="tab" id="tab-outward" aria-controls="outward">Outward Definitive Edition</button>
+        <button class="mind" type="button" role="tab" id="tab-mind" aria-controls="mind">Mind Guardians</button>
+        <button class="tattoo" type="button" role="tab" id="tab-tattoo" aria-controls="tattoo">Tattoo Removal Simulator</button>
+      </div>
+      <select class="compact-picker" aria-label="Choose a project"></select>
+      <div class="projects">
+        <article class="project" id="smartpeek">
+          <div class="art smartpeek" aria-hidden="true"></div>
+          <div class="details">
+            <h2>SmartPeek</h2>
+            <p class="category"><span class="studio">Elinta Robotics</span><span>Industrial software · .NET</span></p>
+            <p class="contribution">I built and debugged .NET features for manufacturing quality inspection, integrated PLCs and industrial cameras, and worked on computer vision.</p>
+            <a class="project-link" href="https://smartpeek.lt/" target="_blank" rel="noopener" aria-label="Visit SmartPeek (opens in a new tab)">Visit SmartPeek</a>
+          </div>
+        </article>
+
+        <article class="project" id="delivery">
+          <div class="art delivery" aria-hidden="true"></div>
+          <div class="details">
+            <h2>Totally Reliable Delivery Service</h2>
+            <p class="category"><span class="studio">SneakyBox</span><span>PC / PS5 / Switch / Xbox</span><span>Unity Game Engine</span></p>
+            <p class="contribution">I reworked multiplayer networking, fixed bugs, and improved performance. I implemented DLC and helped port the game to PS5 and Switch.</p>
+            <a class="project-link" href="https://store.steampowered.com/app/1011670/Totally_Reliable_Delivery_Service/" target="_blank" rel="noopener" aria-label="View Totally Reliable Delivery Service on Steam (opens in a new tab)">View on Steam</a>
+          </div>
+        </article>
+
+        <article class="project" id="outward">
+          <div class="art outward" aria-hidden="true"></div>
+          <div class="details">
+            <h2>Outward Definitive Edition</h2>
+            <p class="category"><span class="studio">SneakyBox</span><span>PC &amp; PS4/PS5</span><span>Unity Game Engine</span></p>
+            <p class="contribution">I built new features, fixed bugs, improved performance, and helped port the game to PS5.</p>
+            <a class="project-link" href="https://store.steampowered.com/app/794260/Outward_Definitive_Edition/" target="_blank" rel="noopener" aria-label="View Outward Definitive Edition on Steam (opens in a new tab)">View on Steam</a>
+          </div>
+        </article>
+
+        <article class="project" id="mind">
+          <div class="art mind mind-gallery" role="group" aria-label="Mind Guardians screenshots">
+            <img src="https://ton.app/media/00ebf5c8-37a0-44d4-b1da-e0a6089e1e57.png" alt="A wave of enemies approaches Mind University" loading="lazy" decoding="async">
+            <img src="https://ton.app/media/550edd9c-a451-4134-a3e0-a2a51cd8bd0b.png" alt="Promotional artwork featuring the Mind University manor" loading="lazy" decoding="async">
+            <img src="https://ton.app/media/9183bdb7-a7e6-44f2-9c95-a35179a3c7ce.png" alt="Promotional artwork showing the player character facing zombies" loading="lazy" decoding="async">
+          </div>
+          <div class="details">
+            <h2>Mind Guardians</h2>
+            <p class="category"><span class="studio">Uraga</span><span>Telegram Mini App</span><span>Unity Game Engine</span></p>
+            <p class="contribution">I developed the game end to end, including cloud integration and monetization.</p>
+            <a class="project-link" href="https://ton.app/en/games/mind-guardians?id=3632" target="_blank" rel="noopener" aria-label="View Mind Guardians on TON App (opens in a new tab)">View on TON App</a>
+          </div>
+        </article>
+
+        <article class="project" id="tattoo">
+          <div class="art tattoo" aria-hidden="true"></div>
+          <div class="details">
+            <h2>Tattoo Removal Simulator</h2>
+            <p class="category"><span class="studio">Uraga</span><span>PC / VR</span><span>Unity Game Engine</span></p>
+            <p class="contribution">I worked on VR development for this first-person simulator.</p>
+            <a class="project-link" href="https://store.steampowered.com/app/3143910/Tattoo_Removal_Simulator/" target="_blank" rel="noopener" aria-label="View Tattoo Removal Simulator on Steam (opens in a new tab)">View on Steam</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Project source code is private.</p>
+  </footer>
+  <script>
+    const gallery = document.querySelector('.gallery');
+    const picker = gallery.querySelector('.picker');
+    const compactPicker = gallery.querySelector('.compact-picker');
+    const tabs = [...picker.querySelectorAll('button')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const narrow = matchMedia('(max-width: 46rem)');
+
+    function selectProject(index) {
+      compactPicker.selectedIndex = index;
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute('aria-selected', selected);
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+    }
+
+    function updateOrientation() {
+      picker.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+    }
+
+    tabs.forEach((tab, index) => {
+      compactPicker.add(new Option(tab.textContent));
+      panels[index].setAttribute('role', 'tabpanel');
+      panels[index].setAttribute('aria-labelledby', tab.id);
+      panels[index].tabIndex = 0;
+      tab.addEventListener('click', () => selectProject(index));
+      tab.addEventListener('keydown', event => {
+        let next;
+        switch (event.key) {
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          case 'ArrowLeft':
+          case 'ArrowUp': next = (index + tabs.length - 1) % tabs.length; break;
+          case 'ArrowRight':
+          case 'ArrowDown': next = (index + 1) % tabs.length; break;
+          default: return;
+        }
+        event.preventDefault();
+        selectProject(next);
+        tabs[next].focus();
+      });
+    });
+
+    updateOrientation();
+    compactPicker.addEventListener('change', () => selectProject(compactPicker.selectedIndex));
+    narrow.addEventListener('change', updateOrientation);
+    selectProject(0);
+    gallery.dataset.enhanced = '';
+    picker.hidden = false;
+  </script>
+</body>
+</html>
